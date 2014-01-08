@@ -1,3 +1,3 @@
 Welcome to the pyaib wiki!
 
-[Bots with pyaib]
+[bots example](/Bots-with-pyaib)
