@@ -26,6 +26,45 @@ The following components are available via the context
 * context.triggers  (keyword triggers)
 * context.db        (DB component access, if configured)
 
+## Config Object
+The config object located at both context.config and passed to plugin_class constructors is a case insensitive pyaib.util.data.Object. It contains the contents of the bots config file. 
+
+## Message Object
+This is an IRC message. It contains the raw and parsed irc message that caused the event or trigger
+* msg.raw - RAW irc message
+* msg.kind - IRC Message Name of Numeric
+* msg.sender - Sender Object for the Message
+* msg.args - Message Arguments 
+* msg.nick - If the Sender is a person this will be their nickname
+
+Messages Types can have their own parsers, so the members of the message object depend on the message type. For directed messages like PRIVMSG, NOTICE, INVITE the also have these members
+* msg.target = Who the message was targeted at, the bot or a channel name
+* msg.message = The message body
+* msg.channel = Normalized Channel name (.lower()) if this message was directed to a channel
+* msg.raw_channel = raw channel name, could have mixed case
+* msg.channel_prefix = msg.PREFIX_OP / msg.PREFIX_HALFOP / msg.PREFIX_VOICE - if the message was sent by somebody with a channel mode
+Also Directed Messages come with a nifty reply() method, so that messages directed to the bot are replied back to the sender, and messages directed at a channel are replied to the channel. 
+* msg.reply(text)  This wraps irc_c.PRIVMSG so wrapping of long lines is automatic
+
+### Custom Message Parsers. 
+Any plugin or Component can define a message parser that gets a copy of the message before it triggers any events or triggers. 
+`@msg_parser(kind, [kind]*, chain=False)`
+The Message object will pass a copy of the message to these methods followed by the irc_context object. When the message is of the same kind. 
+
+Normally parsers replace any existing parser, but you can set chain to True / 'after' or 'before'. This setting will chain the existing parser so that this new parser executes before or after. 
+
+## Sender Object
+Sender Object is a unicode subclass, so it can be used like a string. 
+When sender is a person the sender object equals their nickname, if its a sever it equals the server address
+
+The following properties exist on the Sender Object
+*sender.raw - A Raw copy of the sender info, nick!user@host or server.fqdn
+*sender.hostname - The hostname of the user or server
+For servers these return None, but for people they return data
+*sender.nick - The nick
+*sender.user - The username with '~' stripped
+*sender.usermask - user@host for the user. 
+
 # Plugin Hooks (Decorators)
 `from pyaib.plugins import observe, keyword, every, plugin_class`
 There are various aliases for each of these.
@@ -34,6 +73,8 @@ There are various aliases for each of these.
 This decorator designates a class as a plugin and it will be initialized when the module is loaded. The decorator can take an optional string argument that tells pyaib to save the instance of the plugin in the irc_context object with the given name. 
 
 All plugin classes must have an __init__ method that takes two arguments the first is the irc context the second is a config object.   
+
+The config object just contains the plugin config section from the bot global config. 
 
 ## @observe(event, [event]*)
 This decorator designates a method or function to be a handler for an 'event'. Multiple handlers can exist for a single event
