@@ -48,7 +48,7 @@ Also Directed Messages come with a nifty reply() method, so that messages direct
 
 ### Custom Message Parsers. 
 Any plugin or Component can define a message parser that gets a copy of the message before it triggers any events or triggers. 
-`@msg_parser(kind, [kind]*, chain=False)`
+`@msg_parser(kind, [kind]*, chain=False)` from pyaib.plugins
 The Message object will pass a copy of the message to these methods followed by the irc_context object. When the message is of the same kind. 
 
 Normally parsers replace any existing parser, but you can set chain to True / 'after' or 'before'. This setting will chain the existing parser so that this new parser executes before or after. 
@@ -82,6 +82,18 @@ This decorator designates a method or function to be a handler for an 'event'. M
 Event handlers take 2 arguments: irc context object, Message Object
 
 ### Common Events
+These events receive Message Objects
+* IRC_MSG_<kind> The event fired for various message types after they are parsed
+* IRC_MSG - Fired for every Message type, after the more specific event.
+
+Raw Events
+* IRC_RAW_SEND - gets fired every time a message is passed to the server, it gets a copy of the context and string sent
+* IRC_RAW_MSG - gets fired every time a line is received from the server, it gets a copy of the context and raw string received. 
+
+Misc Events
+* IRC_ONCONNECT - fired when the bot finishes registering and is fully connected to the irc server. Channel AutoJOIN triggers on this event. Only gets the irc_context
+* IRC_NICK_INUSE - fired when we get a Nick Conflict, we could ghost the nick on this event if we wanted. gets the irc_context and the nick we attempted to use.
+* IRC_NICK_CHANGE - fired when bot nick changes, gets: irc_context, oldnick, newnick
 
 ## @keyword('word', ['word']*)
 This decorator designates this method or function as a command word trigger handler. 'triggers.prefix' (default: '!') can be set in the config file as a single character that these words must be prefixed by so the bot knows to react to them. 
