@@ -1,5 +1,7 @@
 pyaib comes with a SQLite db driver. The db component is designed to be dead simple to use, never throw exceptions, just work. It is an IRC bot after all not a bank.  If the key doesn't exist return an Empty Item, if the bucket doesn't exist make one. If you try to delete a non existent key, do nothing. Simple
 
+Any python object that can pass through json.dumps can be stored in the db. 
+
 # Custom db Driver
 Just decorate your db driver class, and implement all the methods mentioned in the doc at the top of pyaib.db
 `from pyaib.db import db_driver`  
