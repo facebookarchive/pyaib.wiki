@@ -1,1 +1,3 @@
-[sawayak](https://bitbucket.org/zodman/sawayak)
+[botbot](https://github.com/facebook/pyaib/tree/master/example) the pyaib example
+
+[sawayak](https://bitbucket.org/zodman/sawayak) This bot has an rtorrent plugin. 
