@@ -79,7 +79,7 @@ All plugin classes must have an __init__ method that takes two arguments the fir
 The config object just contains the plugin config section from the bot global config. 
 
 ### @plugin_class.requires(name, [name]*) 
-This tells the bot to makes sure the named component is loaded before this plugin loads. If you want to wait for a plugin to load first use 'plugin.<name>' 
+This tells the bot to makes sure the named component is loaded before this plugin loads. If you want to wait for a plugin to load first use 'plugin.[name]' 
 
 This is useful for making sure the 'db' component is loaded before your plugin init is called. 
 
@@ -92,7 +92,7 @@ Event handlers take 2 arguments: irc context object, Message Object
 
 ### Common Events
 These events receive Message Objects
-* IRC_MSG_<kind> The event fired for various message types after they are parsed
+* IRC_MSG_[kind] The event fired for various message types after they are parsed
 * IRC_MSG - Fired for every Message type, after the more specific event.
 
 Raw Events
