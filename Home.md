@@ -1,6 +1,7 @@
 [Plugin Writing Primer](Plugin-Writing)
 
-[Using the db component](db)
+[Use the db component](db) for easy persistence. 
+
 
 [bots example](Bots-with-pyaib)
 
