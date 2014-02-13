@@ -43,6 +43,7 @@ Messages Types can have their own parsers, so the members of the message object 
 * msg.channel = Normalized Channel name (.lower()) if this message was directed to a channel
 * msg.raw_channel = raw channel name, could have mixed case
 * msg.channel_prefix = msg.PREFIX_OP / msg.PREFIX_HALFOP / msg.PREFIX_VOICE - if the message was sent by somebody with a channel mode
+
 Also Directed Messages come with a nifty reply() method, so that messages directed to the bot are replied back to the sender, and messages directed at a channel are replied to the channel. 
 * msg.reply(text)  This wraps irc_c.PRIVMSG so wrapping of long lines is automatic
 
@@ -60,6 +61,7 @@ When sender is a person the sender object equals their nickname, if its a sever 
 The following properties exist on the Sender Object
 *sender.raw - A Raw copy of the sender info, nick!user@host or server.fqdn
 *sender.hostname - The hostname of the user or server
+
 For servers these return None, but for people they return data
 *sender.nick - The nick
 *sender.user - The username with '~' stripped
@@ -76,7 +78,14 @@ All plugin classes must have an __init__ method that takes two arguments the fir
 
 The config object just contains the plugin config section from the bot global config. 
 
-## @observe(event, [event]*)
+### @plugin_class.requires(name, [name]*) 
+This tells the bot to makes sure the named component is loaded before this plugin loads. If you want to wait for a plugin to load first use 'plugin.<name>' 
+
+This is useful for making sure the 'db' component is loaded before your plugin init is called. 
+
+If the required component or plugin never loads, neither will your plugin. 
+
+## @observe(event, [event]*) 
 This decorator designates a method or function to be a handler for an 'event'. Multiple handlers can exist for a single event
 
 Event handlers take 2 arguments: irc context object, Message Object
@@ -109,6 +118,20 @@ args will be all positional arguments after the command word.
 keyword args will be any arguments after the command word that prefixed with -- ex: '--help' or '--value=4'
 
 If you don't like working with args or keywords you can always parse the message from the Message Object
+
+### keyword sub decorators
+These are helper decorators that prevent lots of boiler plate code from having to be written
+
+* keyword.channel - Only trigger inside channels
+* keyword.channel('#channel') - Only trigger in specified channel
+* keyword.channel('instance_var_name', runtime=True) - Pull allowed channels from given varname from the plugin instance
+* keyword.private - Only trigger in private messages (Those not directed to the bot and not a channel)
+* keyword.helponly - print the doc string and return.
+* keyword.autohelp - print the doc string if either 'help' or '--help' is given as an argument to the trigger word
+* keyword.autohelp_noargs - Same as the above but also if no arguments are passed to the trigger word.
+* keyword.sub(word, [word]*) - Trigger this method when the first argument is one of the words given. Allows easy sub commands
+* keyword.nosub - Only trigger when no arguments are present
+* keyword.nosub(word, [word]*) - Only trigger when the first argument is not one of the given words 
 
 ## @every(seconds, optional name)
 This method will be called every 'seconds' and will be passed two arguments: irc context, timer name. 
