@@ -123,9 +123,11 @@ If you don't like working with args or keywords you can always parse the message
 These are helper decorators that prevent lots of boiler plate code from having to be written
 
 * keyword.channel - Only trigger inside channels
-* keyword.channel('#channel') - Only trigger in specified channel
+* keyword.channel('#channel1', '#channel2' ...) - Only trigger in specified channels
 * keyword.channel('instance_var_name', runtime=True) - Pull allowed channels from given varname from the plugin instance
 * keyword.private - Only trigger in private messages (Those not directed to the bot and not a channel)
+* keyword.private_or_channel('#channel1', '#channel2' ...) - Trigger both in private and in listed channels
+* keyword.private_or_channel('instance_var_name', runtime=True) - Same as above but pull channel list from a named instance var
 * keyword.helponly - print the doc string and return.
 * keyword.autohelp - print the doc string if either 'help' or '--help' is given as an argument to the trigger word
 * keyword.autohelp_noargs - Same as the above but also if no arguments are passed to the trigger word.
