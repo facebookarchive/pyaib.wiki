@@ -41,7 +41,7 @@ Attributes:
 * item.value = The value of the item defaults to None
 
 Methods:
-* reload() : Reload the key, value, bucket from the DB. Pretty much erases any committed changes.
+* reload() : Reload the key, value, bucket from the DB. Pretty much erases any un-committed changes.
 * delete() : Delete this Item from the DB
 * commit() : Save and changes to the Item attributes to the DB, if any. 
 
