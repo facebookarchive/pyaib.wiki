@@ -6,6 +6,11 @@ Any python object that can pass through json.dumps can be stored in the db.
 Just decorate your db driver class, and implement all the methods mentioned in the doc at the top of pyaib.db
 `from pyaib.db import db_driver`  
 
+Some caveats:
+1. You have to specify the module path to your driver in the config item `db.backend`
+2. Its expected that if the module path above does not contain a `.` it refers to one of the drivers shipped with pyaib in `pyaib.dbd.<name>`
+3. The config for your db_driver is located in the config under `db.driver.{module_name}` where `module_name` is the name of the module containing your db_driver sans package path.  So `plugins.mydb` would turn into `db.driver.mydb` in the config. 
+
 # Get a db for your plugin
 
     @plugin_class
